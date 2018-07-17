@@ -1,13 +1,15 @@
 1.
-oc new-app -e MONGODB_USER=mongouser \
+```
+$ oc new-app -e MONGODB_USER=mongouser \
 -e MONGODB_PASSWORD=password \
 -e MONGODB_DATABASE=sampledb \
 -e MONGODB_ADMIN_PASSWORD=password \
 registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
-
+```
 
 2.
-oc new-app  \
+```
+$ oc new-app  \
 -e PARSE_SERVER_MASTER_KEY=myMasterKey \
 -e DATABASE_URI="mongodb://mongouser:password@127.0.0.1/sampledb" \
 -e PORT=8080 \
@@ -16,10 +18,11 @@ oc new-app  \
 -e MASTER_KEY=myMasterKey \
 https://github.com/rcdelacruz/parse-server.git  \
 --strategy=docker --name='parse-server' -l app=parse
-
+```
 
 3.
-oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
+```
+$ oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
 --strategy=docker --name='parse-dashboard' \
 -e PORT=8080 \
 -e APP_ID=myAppId \
@@ -30,7 +33,7 @@ oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
 -e PARSE_DASHBOARD_SERVER_URL="http://parse-server.stratpoint.io/parse" \
 -e PARSE_DASHBOARD_MASTER_KEY=myMasterKey \
 -e PARSE_DASHBOARD_APP_ID=myAppId -l app=parse
-
+```
 
 
 ```
