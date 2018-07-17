@@ -30,8 +30,13 @@ Install gitlab-runner on Project using console or CLI
 Use the runner-template.yaml
 
 Add policies:
+
 $ oc adm policy add-scc-to-user anyuid system:serviceaccount:<project-name>:<application-name>-user
+
 $ oc adm policy add-scc-to-user privileged system:serviceaccount:<project-name>:<application-name>-user
+
+
+
 
 
 Login to admin using master ssh: oc login -u system:admin
