@@ -1,24 +1,32 @@
-Install mongodb db using template - Openshift_templates/mongodb-persistent-template.js
+1.
+oc new-app -e MONGODB_USER=mongouser \
+-e MONGODB_PASSWORD=password \
+-e MONGODB_DATABASE=sampledb \
+-e MONGODB_ADMIN_PASSWORD=password \
+registry.access.redhat.com/rhscl/mongodb-26-rhel7 --name mongodb
 
+
+2.
 oc new-app  \
 -e PARSE_SERVER_MASTER_KEY=myMasterKey \
 -e DATABASE_URI="mongodb://mongouser:password@127.0.0.1/sampledb" \
 -e PORT=8080 \
--e PARSE_SERVER_URL="http://parse-server.52.23.233.62.xip.io/parse" \
+-e PARSE_SERVER_URL="http://parse-server.stratpoint.io/parse" \
 -e APP_ID=myAppId \
 -e MASTER_KEY=myMasterKey \
 https://github.com/rcdelacruz/parse-server.git  \
---strategy=docker --name='parse-server' -l app=parse-server-example
+--strategy=docker --name='parse-server' -l app=parse
 
 
+3.
 oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
 --strategy=docker --name='parse-dashboard' \
 -e PORT=8080 \
 -e APP_ID=myAppId \
--e MASTER_KEY=mymasterkey \
+-e MASTER_KEY=myMasterKey \
 -e PARSE_DASHBOARD_ALLOW_INSECURE_HTTP=1 \
 -e PARSE_DASHBOARD_USER_ID=admin \
--e PARSE_DASHBOARD_USER_PASSWORD=admin \
--e PARSE_DASHBOARD_SERVER_URL="http://parse-server-api.52.23.233.62.xip.io/parse" \
--e PARSE_DASHBOARD_MASTER_KEY=mymasterkey \
--e PARSE_DASHBOARD_APP_ID=myappid -l app=parse-server-example
+-e PARSE_DASHBOARD_USER_PASSWORD=p@ssw0rd123 \
+-e PARSE_DASHBOARD_SERVER_URL="http://parse-server.stratpoint.io/parse" \
+-e PARSE_DASHBOARD_MASTER_KEY=myMasterKey \
+-e PARSE_DASHBOARD_APP_ID=myAppId -l app=parse
