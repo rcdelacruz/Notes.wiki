@@ -25,6 +25,15 @@ https://github.com/rcdelacruz/parse-server.git  \
 --strategy=docker --name='parse-server' -l app=parse
 ```
 
+OR
+
+
+Via parse-server express 
+
+```
+$ oc new-app https://github.com/rcdelacruz/parse-server-openshift.git --strategy=docker -l app=parse-server-openshift
+```
+
 3.
 ```
 $ oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
@@ -39,5 +48,4 @@ $ oc new-app https://github.com/rcdelacruz/parse-dashboard.git \
 -e PARSE_DASHBOARD_MASTER_KEY=myMasterKey \
 -e PARSE_DASHBOARD_APP_ID=myAppId -l app=parse
 ```
-
 
