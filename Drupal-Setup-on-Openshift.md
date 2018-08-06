@@ -4,4 +4,4 @@ $ oc new-app postgresql-persistent --name database --param DATABASE_SERVICE-NAME
 $ oc new-app php~https://github.com/rcdelacruz/drupal-openshift.git
 ```
 
-Then use `oc rsync` after
+Then use `oc rsync` after if there are changes, e.g. `settings.php`, `services.php`
