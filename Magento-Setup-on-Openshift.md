@@ -1,8 +1,10 @@
-```$ oc new-project magento-openshift
+```
+$ oc new-project magento-openshift
 $ oc adm policy add-scc-to-user anyuid system:serviceaccount:magento-openshift:default #for root access
-
+```
 
 Update PHP version to 7.1
+```
 kill -9 `ps -ef | grep php-fpm | grep -v grep | awk '{print $2}'`
 
 $ oc new-app --name=mysql -e MYSQL_USER=strat_admin -e MYSQL_PASSWORD=str5t5adm1n$$ -e MYSQL_DATABASE=magento -e MYSQL_AIO=0 registry.access.redhat.com/rhscl/mysql-57-rhel7
