@@ -1,11 +1,11 @@
 Issue:
-How can I run pods as root in a custom scc?
+How can I run pods as root in a custom security context constraints (scc)?
 
 Resolution:
 The scc should have the following entries:
 
 ```
-# oc edit scc myscc
+# oc edit scc myscc or oc edit scc anyuid 
 
 [...]
 allowPrivilegedContainer:  true
