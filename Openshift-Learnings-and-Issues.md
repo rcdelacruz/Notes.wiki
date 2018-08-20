@@ -33,3 +33,20 @@ Add this to existing Configuration files
 - '-redeem-url=https://openshift.default.svc/oauth/token'
 - '-validate-url=https://openshift.default.svc/apis/user.openshift.io/v1/users/~'
 ```
+
+
+Issue 3:
+
+Unable to delete provisioned services or service accounts
+
+Solution:
+
+```
+$ oc edit serviceinstance <service accoutn>  #e.g. localregistry-my-prometheus-apb-h8kvd
+```
+and find & delete these lines:
+```
+finalizers:
+  - kubernetes-incubator/service-catalog
+```
+
