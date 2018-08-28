@@ -22,7 +22,7 @@ Create a new service account named my-service-account
 Grant access to the scc and your service account:
 
 ```
-# oadm policy add-scc-to-user myscc -z my-service-account
+# oc adm policy add-scc-to-user myscc -z my-service-account
 ```
 Edit your deployment config accordingly:
 
