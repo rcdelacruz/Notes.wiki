@@ -23,9 +23,9 @@ $ oc adm policy add-role-to-user edit system:serviceaccount:nodejs-example:gitla
 In gitlab go to project > settings > Integrations > Kubernetes
 ```
 Kubernetes namespace: your openshift project
-API URL: https://paas.lan.terhaak.de:8443
+API URL: <openshift url>
 Service token: the token from above
-Custom CA bundle: the CA openshit uses
+Custom CA bundle: the CA openshit uses (optional)
 ```
 The data for the custom CA can be found in the file /etc/origin/master/ca-bundle.crt on the openshift master server.
 
